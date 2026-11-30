@@ -63,7 +63,8 @@ export async function listPosts({
   categoryId,
   page = 1,
   limit = PAGE_SIZE,
-}: { categoryId?: number; page?: number; limit?: number } = {}) {
+  offset,
+}: { categoryId?: number; page?: number; limit?: number; offset?: number } = {}) {
   const where = and(
     published,
     eq(posts.type, "post"),
@@ -77,7 +78,7 @@ export async function listPosts({
       .where(where)
       .orderBy(desc(posts.publishedAt))
       .limit(limit)
-      .offset((page - 1) * limit),
+      .offset(offset ?? (page - 1) * limit),
     db
       .select({ count: sql<number>`count(*)::int` })
       .from(posts)
@@ -114,4 +115,38 @@ export async function allPublishedForSitemap() {
         .where(published),
     [],
   );
+}
+
+/** Published article count per topic, for the blog's topic filter. */
+export async function topicCounts() {
+  const rows = await buildSafe(
+    "topicCounts",
+    () =>
+      db
+        .select({ categoryId: posts.categoryId, count: sql<number>`count(*)::int` })
+        .from(posts)
+        .where(and(published, eq(posts.type, "post")))
+        .groupBy(posts.categoryId),
+    [] as { categoryId: number | null; count: number }[],
+  );
+  return new Map(rows.map((r) => [r.categoryId, r.count]));
+}
+
+/**
+ * The blog and topic pages show a lead story plus a fuller first page, so page 1
+ * holds FIRST_PAGE articles and later pages hold PAGE_SIZE each.
+ */
+export const FIRST_PAGE = 10;
+
+export async function listPostsForIndex({ categoryId, page = 1 }: { categoryId?: number; page?: number }) {
+  const limit = page === 1 ? FIRST_PAGE : PAGE_SIZE;
+  const offset = page === 1 ? 0 : FIRST_PAGE + (page - 2) * PAGE_SIZE;
+  const { rows, total } = await listPosts({ categoryId, limit, offset });
+  const pages = 1 + Math.ceil(Math.max(0, total - FIRST_PAGE) / PAGE_SIZE);
+  return { rows, total, pages };
+}
+
+export async function topicsWithCounts() {
+  const [cats, counts] = await Promise.all([getCategories(), topicCounts()]);
+  return cats.map((c) => ({ ...c, count: counts.get(c.id) ?? 0 }));
 }
