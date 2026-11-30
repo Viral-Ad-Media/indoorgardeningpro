@@ -68,7 +68,7 @@ Laid out like WordPress: admin bar, collapsible left menu, list tables with bulk
 | Users | Administrator, Editor, Author, Contributor and Subscriber roles, password reset emails |
 | Tools | Import (WordPress WXR export or this site's JSON) and Export (JSON) |
 | Settings | General, Reading (posts per page, discourage search engines), Permalinks |
-| Rank Math SEO | SEO Analyzer (every post's score and top issues, recalculate), Redirections (301/302/307/410 with hit counts), General Settings (minimum score and enforcement) |
+| Rank Math SEO | SEO Analyzer (every post's score and top issues, recalculate), Redirections (permanent or temporary, with hit counts), General Settings (minimum score and enforcement) |
 
 ### SEO scoring and the publish gate
 
@@ -95,7 +95,7 @@ post is under 80. All 19 seed articles currently score 91 to 94.
 - Articles, pages and topic hubs live at `/<slug>/`, matching the old WordPress URLs.
 - Old dated permalinks (`/2022/04/16/<slug>/`) 301 to `/<slug>/`.
 - `/wp-admin/` and `/wp-login.php` redirect to the new sign-in.
-- Redirects added in Rank Math SEO > Redirections are applied by `src/middleware.ts` (Node.js runtime) within about 10 seconds.
+- Redirects added in Rank Math SEO > Redirections apply to URLs that would otherwise 404. They are looked up only then, so normal page views never query them.
 
 ## Scripts
 

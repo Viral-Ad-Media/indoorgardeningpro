@@ -38,7 +38,7 @@ export default async function Redirections({
       <h1 className="wp-heading-inline">Redirections</h1>
       <Link href="/admin/redirects/?new=1" className="page-title-action">Add New</Link>
       <hr className="wp-header-end" />
-      {sp.saved && <Notice>Redirection saved. It goes live within about 10 seconds.</Notice>}
+      {sp.saved && <Notice>Redirection saved.</Notice>}
       {sp.done && <Notice>{sp.done} redirection{sp.done === "1" ? "" : "s"} updated.</Notice>}
       {sp.error && <Notice type="error">{ERRORS[sp.error] ?? "Could not save the redirection."}</Notice>}
 
@@ -70,14 +70,13 @@ export default async function Redirections({
                         {[
                           [301, "301 Permanent Move"],
                           [302, "302 Temporary Move"],
-                          [307, "307 Temporary Redirect"],
-                          [410, "410 Content Deleted (no destination)"],
                         ].map(([code, label]) => (
                           <label key={code} style={{ display: "block" }}>
                             <input type="radio" name="statusCode" value={code} defaultChecked={(editing?.statusCode ?? 301) === code} /> {label}
                           </label>
                         ))}
                       </fieldset>
+                      <p className="description">Redirects apply to URLs that no longer have a post or page. They are sent as 308 and 307, which search engines treat the same as 301 and 302.</p>
                     </td>
                   </tr>
                   <tr>
@@ -144,8 +143,8 @@ export default async function Redirections({
                     <span className="trash"><button formAction={deleteRedirect.bind(null, r.id)} className="button-link submitdelete">Delete</button></span>
                   </div>
                 </td>
-                <td style={{ wordBreak: "break-all" }}>{r.statusCode === 410 ? <em>Gone</em> : r.destination}</td>
-                <td>{r.statusCode}</td>
+                <td style={{ wordBreak: "break-all" }}>{r.destination}</td>
+                <td>{r.statusCode === 302 || r.statusCode === 307 ? 302 : 301}</td>
                 <td>{r.hits}</td>
                 <td>{r.lastHitAt ? wpDate(r.lastHitAt) : "—"}</td>
               </tr>

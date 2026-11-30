@@ -1,4 +1,6 @@
-import { eq, sql } from "drizzle-orm";
+import "server-only";
+import { and, eq, sql } from "drizzle-orm";
+import { permanentRedirect, redirect } from "next/navigation";
 import { db } from "@/db";
 import { redirects } from "@/db/schema";
 
@@ -16,27 +18,31 @@ export function normalizeSource(input: string) {
   return s.toLowerCase();
 }
 
-type Rule = { id: number; destination: string; statusCode: number };
-let cache: { at: number; map: Map<string, Rule> } | null = null;
-// The middleware runs in its own module instance, so a save in the admin cannot clear
-// this cache directly. Keep it short: changes go live within about 10 seconds.
-const TTL = 10_000;
-
-/** Enabled redirects keyed by source, cached for 10 seconds per server instance. */
-export async function redirectMap() {
-  if (cache && Date.now() - cache.at < TTL) return cache.map;
-  const rows = await db
-    .select({ id: redirects.id, source: redirects.source, destination: redirects.destination, statusCode: redirects.statusCode })
-    .from(redirects)
-    .where(eq(redirects.enabled, true));
-  cache = { at: Date.now(), map: new Map(rows.map((r) => [r.source, r])) };
-  return cache.map;
-}
-
-export function clearRedirectCache() {
-  cache = null;
-}
-
-export async function recordHit(id: number) {
-  await db.update(redirects).set({ hits: sql`${redirects.hits} + 1`, lastHitAt: new Date() }).where(eq(redirects.id, id));
+/**
+ * Rank Math SEO > Redirections. Looked up only when a URL would otherwise 404,
+ * so normal page views never touch the redirects table and no middleware runs.
+ * Permanent rules are sent as 308 and temporary ones as 307, which search
+ * engines treat the same as 301 and 302.
+ */
+export async function applyRedirect(path: string) {
+  let rule: { id: number; destination: string; statusCode: number } | undefined;
+  try {
+    [rule] = await db
+      .select({ id: redirects.id, destination: redirects.destination, statusCode: redirects.statusCode })
+      .from(redirects)
+      .where(and(eq(redirects.source, normalizeSource(decodeURIComponent(path))), eq(redirects.enabled, true)))
+      .limit(1);
+  } catch (err) {
+    // A missing table or a database hiccup must not turn a 404 into a 500.
+    console.warn(`[redirects] lookup failed: ${err instanceof Error ? err.message : String(err)}`);
+    return;
+  }
+  if (!rule?.destination) return;
+  await db
+    .update(redirects)
+    .set({ hits: sql`${redirects.hits} + 1`, lastHitAt: new Date() })
+    .where(eq(redirects.id, rule.id))
+    .catch(() => {});
+  if (rule.statusCode === 302 || rule.statusCode === 307) redirect(rule.destination);
+  permanentRedirect(rule.destination);
 }

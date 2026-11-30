@@ -2,7 +2,6 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { importJson, importWxr } from "@/lib/admin/transfer";
-import { clearRedirectCache } from "@/lib/redirects";
 import { recalculateAllScores } from "@/lib/admin/posts";
 import { requireCap } from "@/lib/session";
 
@@ -24,7 +23,6 @@ export async function runImport(fd: FormData) {
   }
   if (!report) redirect("/admin/import/?error=parse");
   await recalculateAllScores();
-  clearRedirectCache();
   revalidatePath("/", "layout");
   const q = new URLSearchParams({ created: String(report.created), updated: String(report.updated), skipped: String(report.skipped), notes: report.notes.join(" ") });
   redirect(`/admin/import/?${q}`);

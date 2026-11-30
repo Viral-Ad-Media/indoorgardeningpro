@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
-import { posts, revisions, type Post, type PostStatus } from "@/db/schema";
+import { posts, redirects, revisions, type Post, type PostStatus } from "@/db/schema";
 import { addPostTags, recalculateAllScores, scorePost, setPostTags } from "@/lib/admin/posts";
 import { slugify } from "@/lib/markdown";
 import { can } from "@/lib/roles";
@@ -162,6 +162,18 @@ export async function savePost(id: number | null, _prev: SaveState, formData: Fo
 
   if (v.type === "post") await setPostTags(saved.id, v.tags.split(","));
   await snapshot(saved, session.user.id);
+
+  // Like WordPress, keep the old URL working when a published item's slug changes.
+  if (existing && existing.status === "published" && existing.slug !== saved.slug) {
+    const from = `/${existing.slug}/`;
+    const to = `/${saved.slug}/`;
+    await db.delete(redirects).where(eq(redirects.source, to)); // the new URL must not redirect away
+    await db
+      .insert(redirects)
+      .values({ source: from, destination: to, statusCode: 301 })
+      .onConflictDoUpdate({ target: redirects.source, set: { destination: to, enabled: true } });
+    revalidatePath(from);
+  }
   await db.delete(revisions).where(and(eq(revisions.postId, saved.id), eq(revisions.autosave, true)));
 
   revalidatePath("/", "layout");
