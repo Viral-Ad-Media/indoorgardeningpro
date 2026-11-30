@@ -111,7 +111,7 @@ export async function allPublishedForSitemap() {
       db
         .select({ slug: posts.slug, updatedAt: posts.updatedAt, type: posts.type })
         .from(posts)
-        .where(published),
+        .where(and(published, eq(posts.noindex, false))),
     [],
   );
 }

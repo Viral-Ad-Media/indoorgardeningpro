@@ -167,14 +167,4 @@ export async function scorePost(input: Omit<SeoInput, "otherKeywords" | "siteUrl
   return analyzeSeo({ ...input, otherKeywords: await otherFocusKeywords(id), siteUrl: site.url });
 }
 
-/** Recompute and store the cached score for every post (Rank Math SEO > Analyzer > Recalculate). */
-export async function recalculateAllScores() {
-  const all = await db.select().from(posts).where(ne(posts.status, "trash"));
-  const kw = (k: string | null) => (k ?? "").split(",")[0].trim();
-  for (const p of all) {
-    const others = all.filter((o) => o.id !== p.id && o.type === "post").map((o) => kw(o.focusKeyword)).filter(Boolean);
-    const r = analyzeSeo({ ...p, otherKeywords: others, siteUrl: site.url });
-    await db.update(posts).set({ seoScore: p.focusKeyword ? r.score : null }).where(eq(posts.id, p.id));
-  }
-  return all.length;
-}
+export { recalculateAllScores } from "@/lib/seo/recalculate";

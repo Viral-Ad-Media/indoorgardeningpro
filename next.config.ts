@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
+  experimental: {
+    // Media uploads are sent in 2.5 MB chunks; imports can be up to 3.5 MB.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   async redirects() {
     return [
       // Old dated permalinks such as /2022/04/16/indoor-plant-fertilizer/

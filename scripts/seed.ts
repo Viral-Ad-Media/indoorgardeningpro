@@ -7,9 +7,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "../src/db";
-import { categories, posts } from "../src/db/schema";
+import { categories, posts, postTags, tags } from "../src/db/schema";
+import { slugify } from "../src/lib/markdown";
+import { recalculateAllScores } from "../src/lib/seo/recalculate";
 
 const CATEGORIES = [
   {
@@ -70,20 +72,38 @@ async function main() {
       categoryId: data.category ? (catId.get(data.category) ?? null) : null,
       seoTitle: data.seoTitle ?? null,
       seoDescription: data.seoDescription ?? null,
+      // rank_math_focus_keyword: "primary, secondary"
+      focusKeyword: data.focusKeyword ? String(data.focusKeyword) : null,
+      showToc: data.toc !== false,
       status: "published" as const,
       publishedAt,
       updatedAt: data.updated ? new Date(data.updated) : publishedAt,
     };
     if (data.category && !row.categoryId) throw new Error(`${file}: unknown category ${data.category}`);
-    await db
+    const [saved] = await db
       .insert(posts)
       .values(row)
       .onConflictDoUpdate({
         target: posts.slug,
         set: { ...row, updatedAt: sql`excluded.updated_at` },
-      });
+      })
+      .returning({ id: posts.id });
+    const tagNames: string[] = Array.isArray(data.tags) ? data.tags.map(String) : [];
+    if (tagNames.length) {
+      await db.delete(postTags).where(eq(postTags.postId, saved.id));
+      for (const name of tagNames) {
+        const [t] = await db
+          .insert(tags)
+          .values({ slug: slugify(name), name })
+          .onConflictDoUpdate({ target: tags.slug, set: { name } })
+          .returning({ id: tags.id });
+        await db.insert(postTags).values({ postId: saved.id, tagId: t.id }).onConflictDoNothing();
+      }
+    }
     console.log(`  ${type.padEnd(4)} /${slug}/`);
   }
+  const scored = await recalculateAllScores();
+  console.log(`Scored ${scored} items with the Rank Math rules.`);
   console.log(`Seeded ${CATEGORIES.length} topics and ${files.length} articles/pages.`);
   process.exit(0);
 }

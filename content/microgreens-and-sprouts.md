@@ -1,11 +1,14 @@
 ---
 title: "Microgreens and Sprouts: The Fastest Crops You Can Grow Indoors"
 excerpt: "From seed to plate in days, not months. The difference between microgreens and sprouts, the best seeds to start with, and how to grow them safely."
+focusKeyword: "microgreens"
 category: plant-guide
 image: /uploads/2022/04/microgreens-and-sprouts.jpg
 imageAlt: "Trays of microgreens growing indoors"
 date: 2022-04-30
 updated: 2026-09-08
+seoTitle: "Microgreens and Sprouts: 6 Quick Steps to Fresh Harvests"
+seoDescription: "Grow microgreens and sprouts indoors in days: the difference between them, the best seeds to start with, 6 quick steps to harvest and how to stay safe."
 ---
 
 If you want to grow food indoors and see results quickly, start with microgreens and sprouts. They need little space, no garden and very little time, and they're packed with flavour.
@@ -16,7 +19,7 @@ If you want to grow food indoors and see results quickly, start with microgreens
 
 **Sprouts** are germinated seeds, eaten whole (seed, root and shoot) after just two to seven days. They're grown in water, usually in a jar, without soil or light.
 
-**Microgreens** are young seedlings grown in soil or a growing mat, in light, and harvested after one to three weeks when they have their first leaves. You cut them above the soil and eat only the stems and leaves.
+**Microgreens** ([more on Wikipedia](https://en.wikipedia.org/wiki/Microgreen)) are young seedlings grown in soil or a growing mat, in light, and harvested after one to three weeks when they have their first leaves. You cut them above the soil and eat only the stems and leaves.
 
 | | Sprouts | Microgreens |
 |---|---|---|
@@ -33,7 +36,7 @@ If you want to grow food indoors and see results quickly, start with microgreens
 
 Always buy seeds sold specifically for sprouting or microgreens. They are produced to higher hygiene standards and are not treated with chemicals.
 
-## How to grow microgreens
+## How to grow microgreens in 6 quick steps
 
 ![Microgreens in a tray](/uploads/2022/04/microgreens.jpg)
 
@@ -72,3 +75,14 @@ Microgreens, grown in light and cut above the soil, carry less of this risk, but
 - **Uneven germination:** seeds not kept evenly moist and dark at the start.
 
 Ready to grow more? Try leafy greens next in our guide to [indoor vegetable plants](/indoor-vegetable-plants/).
+
+## Microgreens FAQ
+
+**How much do microgreens yield from one tray?**
+A standard 25 × 50 cm tray usually gives 100–250 g of microgreens, depending on the seed. Sunflower and pea shoots are the heaviest; basil and coriander the lightest.
+
+**Can I regrow microgreens after cutting?**
+Most microgreens don't regrow well once cut, because you remove the growing point. Pea shoots are the exception and often give a second, smaller harvest. Compost the roots and sow a fresh tray instead; for a constant supply, start a new tray every week.
+
+**Do microgreens need a grow light?**
+A bright windowsill works in spring and summer. In winter, or for compact, deeply coloured microgreens, use a simple LED 10–20 cm above the tray. See our guide to [indoor plant light](/best-indoor-plant-light/).
