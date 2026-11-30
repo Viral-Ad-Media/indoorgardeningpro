@@ -126,7 +126,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                   <li key={label}>
                     <Link href={href}>
                       <Icon name={icon} />
-                      {n} {n === 1 ? label : `${label}s`}
+                      {n} {n === 1 ? label : label === "Category" ? "Categories" : `${label}s`}
                     </Link>
                   </li>
                 ))}

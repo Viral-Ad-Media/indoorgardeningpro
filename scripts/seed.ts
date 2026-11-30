@@ -9,7 +9,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { eq, sql } from "drizzle-orm";
 import { db } from "../src/db";
-import { categories, posts, postTags, tags } from "../src/db/schema";
+import { categories, media, posts, postTags, tags } from "../src/db/schema";
 import { slugify } from "../src/lib/markdown";
 import { recalculateAllScores } from "../src/lib/seo/recalculate";
 
@@ -102,6 +102,28 @@ async function main() {
     }
     console.log(`  ${type.padEnd(4)} /${slug}/`);
   }
+  // Register the images that ship in /public/uploads in the Media Library,
+  // so they can be picked in the editor. The files stay where they are.
+  const uploads = path.join(process.cwd(), "public", "uploads");
+  const types: Record<string, string> = { ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".gif": "image/gif" };
+  const walk = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
+  let registered = 0;
+  for (const file of fs.existsSync(uploads) ? walk(uploads) : []) {
+    const mimeType = types[path.extname(file).toLowerCase()];
+    if (!mimeType) continue;
+    const rel = `/${path.relative(path.join(process.cwd(), "public"), file).split(path.sep).join("/")}`;
+    const name = path.basename(file);
+    const title = name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+    const res = await db
+      .insert(media)
+      .values({ filename: name, path: rel, mimeType, size: fs.statSync(file).size, title, alt: "", caption: "" })
+      .onConflictDoNothing({ target: media.path })
+      .returning({ id: media.id });
+    registered += res.length;
+  }
+  console.log(`Registered ${registered} new files from /public/uploads in the Media Library.`);
+
   const scored = await recalculateAllScores();
   console.log(`Scored ${scored} items with the Rank Math rules.`);
   console.log(`Seeded ${CATEGORIES.length} topics and ${files.length} articles/pages.`);

@@ -25,6 +25,7 @@ export async function saveReading(fd: FormData) {
     discourageSearch: fd.get("discourageSearch") === "on" ? "1" : "0",
   });
   revalidatePath("/", "layout");
+  revalidatePath("/robots.txt");
   redirect("/admin/settings/reading/?updated=1");
 }
 

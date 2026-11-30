@@ -38,7 +38,7 @@ export default async function Redirections({
       <h1 className="wp-heading-inline">Redirections</h1>
       <Link href="/admin/redirects/?new=1" className="page-title-action">Add New</Link>
       <hr className="wp-header-end" />
-      {sp.saved && <Notice>Redirection saved.</Notice>}
+      {sp.saved && <Notice>Redirection saved. It goes live within about 10 seconds.</Notice>}
       {sp.done && <Notice>{sp.done} redirection{sp.done === "1" ? "" : "s"} updated.</Notice>}
       {sp.error && <Notice type="error">{ERRORS[sp.error] ?? "Could not save the redirection."}</Notice>}
 
@@ -118,7 +118,7 @@ export default async function Redirections({
           </div>
           <div className="tablenav-pages one-page"><span className="displaying-num">{rows.length} items</span></div>
         </div>
-        <table className="wp-list-table widefat fixed striped">
+        <table className="wp-list-table widefat striped">
           <thead>
             <tr>
               <td className="manage-column column-cb check-column"><CheckAll /></td>

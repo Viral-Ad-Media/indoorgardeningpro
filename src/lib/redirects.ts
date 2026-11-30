@@ -18,9 +18,11 @@ export function normalizeSource(input: string) {
 
 type Rule = { id: number; destination: string; statusCode: number };
 let cache: { at: number; map: Map<string, Rule> } | null = null;
-const TTL = 30_000;
+// The middleware runs in its own module instance, so a save in the admin cannot clear
+// this cache directly. Keep it short: changes go live within about 10 seconds.
+const TTL = 10_000;
 
-/** Enabled redirects keyed by source, cached for 30 seconds per server instance. */
+/** Enabled redirects keyed by source, cached for 10 seconds per server instance. */
 export async function redirectMap() {
   if (cache && Date.now() - cache.at < TTL) return cache.map;
   const rows = await db

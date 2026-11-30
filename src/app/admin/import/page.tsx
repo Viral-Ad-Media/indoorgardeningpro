@@ -29,7 +29,7 @@ export default async function Import({
         </Notice>
       )}
       <p>Import posts, pages, categories, tags and Rank Math SEO fields from another site.</p>
-      <table className="wp-list-table widefat fixed striped" style={{ maxWidth: 760 }}>
+      <table className="wp-list-table widefat striped" style={{ maxWidth: 760 }}>
         <thead>
           <tr><th scope="col" style={{ width: 220 }}>Format</th><th scope="col">Description</th></tr>
         </thead>

@@ -728,7 +728,7 @@ export function PostEditor(props: Props) {
                             addTags();
                           }
                         }}
-                        style={{ flex: 1 }}
+                        style={{ flex: 1, minWidth: 0 }}
                       />
                       <button type="button" className="button" onClick={addTags}>Add</button>
                     </div>

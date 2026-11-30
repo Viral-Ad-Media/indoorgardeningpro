@@ -20,8 +20,9 @@ export async function middleware(req: NextRequest) {
         const to = new URL(rule.destination, req.nextUrl);
         if (to.href !== req.nextUrl.href) return NextResponse.redirect(to, rule.statusCode);
       }
-    } catch {
+    } catch (err) {
       // A database hiccup must never take the site down; fall through.
+      console.error("[redirects] lookup failed:", err instanceof Error ? err.message : err);
     }
   }
 

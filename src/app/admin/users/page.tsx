@@ -23,7 +23,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
   const where = and(sp.role ? eq(user.role, sp.role) : undefined, sp.s ? or(ilike(user.name, `%${sp.s}%`), ilike(user.email, `%${sp.s}%`)) : undefined);
   const [rows, roleCounts] = await Promise.all([
     db
-      .select({ id: user.id, name: user.name, email: user.email, role: user.role, n: sql<number>`(select count(*)::int from ${posts} where ${posts.authorId} = ${user.id})` })
+      .select({ id: user.id, name: user.name, email: user.email, role: user.role, n: sql<number>`(select count(*)::int from ${posts} where "posts"."author_id" = "user"."id")` })
       .from(user)
       .where(where)
       .orderBy(user.name),
@@ -59,7 +59,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
           <span className="displaying-num">{rows.length} items</span>
         </div>
       </div>
-      <table className="wp-list-table widefat fixed striped">
+      <table className="wp-list-table widefat striped">
         <thead>
           <tr>
             <th className="column-name">Name</th>

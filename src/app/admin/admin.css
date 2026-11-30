@@ -336,7 +336,7 @@ tr:hover .row-actions, tr:focus-within .row-actions { position: static; }
   background: #f6f7f7; color: #2271b1; font-size: 13px; line-height: 1.6; cursor: pointer; font-family: inherit;
 }
 .quicktags-toolbar .ed_button:hover { background: #f0f0f1; color: #0a4b78; border-color: #0a4b78; }
-.wp-editor-area {
+.wp-admin .wp-editor-area {
   display: block; width: 100%; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; resize: vertical;
   font-family: Consolas, Monaco, monospace !important; font-size: 14px !important; line-height: 1.6 !important; padding: 10px !important; min-height: 520px;
 }
@@ -371,6 +371,7 @@ tr:hover .row-actions, tr:focus-within .row-actions { position: static; }
 .rank-math-score.bad { background: var(--rm-bad); }
 .rank-math-score.none { background: #a7aaad; }
 .rank-math-score svg { width: 12px; height: 12px; fill: #fff; }
+.wp-admin a.rank-math-score, .wp-admin a.rank-math-score:hover { color: #fff; }
 .column-seo .rm-keyword { display: block; color: #646970; font-size: 12px; margin-top: 2px; }
 #rank-math-metabox .postbox-header { background: #fff; }
 .rm-header { display: flex; align-items: center; gap: 10px; }

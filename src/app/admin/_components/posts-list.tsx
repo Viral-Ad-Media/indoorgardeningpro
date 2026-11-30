@@ -123,7 +123,7 @@ export async function PostsList({
           <TablePages total={total} page={page} pages={pages} href={(p) => qs(base, params, { paged: p })} />
         </div>
 
-        <table className="wp-list-table widefat fixed striped table-view-list">
+        <table className="wp-list-table widefat striped table-view-list">
           <thead>{header("h")}</thead>
           <tbody>
             {rows.length === 0 && (

@@ -88,7 +88,7 @@ export async function TermList({ tax, sp }: { tax: Tax; sp: Record<string, strin
                 <span className="displaying-num">{rows.length} items</span>
               </div>
             </div>
-            <table className="wp-list-table widefat fixed striped">
+            <table className="wp-list-table widefat striped">
               <thead>
                 <tr>
                   <td className="check-column"><CheckAll /></td>

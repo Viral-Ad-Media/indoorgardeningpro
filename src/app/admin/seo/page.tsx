@@ -35,7 +35,7 @@ export default async function SeoAnalyzer({ searchParams }: { searchParams: Prom
     none: posts_.filter((x) => x.score === null).length,
   };
   const shown = rows.filter((x) =>
-    sp.filter === "below" ? (x.score ?? 0) < settings.seoMinScore : sp.filter === "pages" ? x.p.type === "page" : sp.filter === "posts" ? x.p.type === "post" : true,
+    sp.filter === "below" ? x.p.type === "post" && (x.score ?? 0) < settings.seoMinScore : sp.filter === "pages" ? x.p.type === "page" : sp.filter === "posts" ? x.p.type === "post" : true,
   );
 
   return (
@@ -67,7 +67,7 @@ export default async function SeoAnalyzer({ searchParams }: { searchParams: Prom
           ["", "All", rows.length],
           ["posts", "Posts", posts_.length],
           ["pages", "Pages", rows.length - posts_.length],
-          ["below", "Below threshold", rows.filter((x) => (x.score ?? 0) < settings.seoMinScore).length],
+          ["below", "Below threshold", posts_.filter((x) => (x.score ?? 0) < settings.seoMinScore).length],
         ].map(([k, label, n], i, arr) => (
           <li key={String(k)}>
             <Link href={k ? `/admin/seo/?filter=${k}` : "/admin/seo/"} className={(sp.filter ?? "") === k ? "current" : ""}>
@@ -78,7 +78,7 @@ export default async function SeoAnalyzer({ searchParams }: { searchParams: Prom
         ))}
       </ul>
 
-      <table className="wp-list-table widefat fixed striped">
+      <table className="wp-list-table widefat striped">
         <thead>
           <tr>
             <th scope="col" style={{ width: "28%" }}>Title</th>
