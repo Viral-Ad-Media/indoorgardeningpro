@@ -2,12 +2,21 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Match the old WordPress URLs, which all ended in a slash.
-  // (API routes such as Better Auth are exempted in src/middleware.ts.)
+  // (The first entry in redirects() adds the slash, and exempts API routes such as Better Auth.)
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
   async redirects() {
     return [
+      // Add the trailing slash to page URLs requested without one. This is a config redirect
+      // rather than a middleware because a middleware runs a function on every request, including pages
+      // served from the CDN. Skips files (a dot in the last segment), the Better Auth API
+      // (its client calls paths without a slash) and static assets.
+      {
+        source: "/:path((?!api/|_next/|uploads/)(?:[^/]+/)*[^/.]+(?!/))",
+        destination: "/:path/",
+        permanent: true,
+      },
       // Old dated permalinks such as /2022/04/16/indoor-plant-fertilizer/
       {
         source: "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/:slug/",
