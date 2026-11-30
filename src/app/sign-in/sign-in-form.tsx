@@ -1,9 +1,10 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signIn } from "@/lib/auth-client";
 
-export function SignInForm() {
+export function SignInForm({ notice }: { notice?: string }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -16,10 +17,11 @@ export function SignInForm() {
     const { error } = await signIn.email({
       email: String(form.get("email")),
       password: String(form.get("password")),
+      rememberMe: form.get("rememberme") === "forever",
     });
     setPending(false);
     if (error) {
-      setError(error.message ?? "Sign in failed.");
+      setError(error.status === 401 || error.code === "INVALID_EMAIL_OR_PASSWORD" ? "The email address or password you entered is incorrect." : (error.message ?? "Sign in failed."));
       return;
     }
     router.push("/admin/");
@@ -27,19 +29,40 @@ export function SignInForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-8 space-y-4">
-      <label className="block">
-        <span className="text-sm font-medium text-forest">Email</span>
-        <input name="email" type="email" required autoComplete="email" className="mt-1 w-full rounded-lg border border-leaf-200 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-200" />
-      </label>
-      <label className="block">
-        <span className="text-sm font-medium text-forest">Password</span>
-        <input name="password" type="password" required autoComplete="current-password" className="mt-1 w-full rounded-lg border border-leaf-200 bg-white px-3 py-2 focus:border-leaf-500 focus:outline-none focus:ring-2 focus:ring-leaf-200" />
-      </label>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      <button disabled={pending} className="w-full rounded-full bg-leaf-700 px-4 py-2.5 font-semibold text-white hover:bg-leaf-800 disabled:opacity-60">
-        {pending ? "Signing in…" : "Sign in"}
-      </button>
-    </form>
+    <>
+      {notice && !error && (
+        <div className="notice notice-info" style={{ marginTop: 16 }}>
+          <p>{notice}</p>
+        </div>
+      )}
+      {error && (
+        <div id="login_error" role="alert">
+          <strong>Error:</strong> {error}{" "}
+          <Link href="/sign-in/lost-password/">Lost your password?</Link>
+        </div>
+      )}
+      <form id="loginform" onSubmit={onSubmit}>
+        <p>
+          <label htmlFor="user_login">Email Address</label>
+          <input name="email" id="user_login" type="email" required autoComplete="username" />
+        </p>
+        <div>
+          <label htmlFor="user_pass">Password</label>
+          <input name="password" id="user_pass" type="password" required autoComplete="current-password" />
+        </div>
+        <p className="forgetmenot">
+          <input name="rememberme" type="checkbox" id="rememberme" value="forever" defaultChecked />
+          <label htmlFor="rememberme" style={{ display: "inline", fontSize: 13 }}>Remember Me</label>
+        </p>
+        <p className="submit">
+          <button className="button button-primary button-large" disabled={pending}>
+            {pending ? "Logging in…" : "Log In"}
+          </button>
+        </p>
+      </form>
+      <p id="nav">
+        <Link href="/sign-in/lost-password/">Lost your password?</Link>
+      </p>
+    </>
   );
 }

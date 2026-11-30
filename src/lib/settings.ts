@@ -1,4 +1,5 @@
 import "server-only";
+import { eq } from "drizzle-orm";
 import { cache } from "react";
 import { db } from "@/db";
 import { options } from "@/db/schema";
@@ -64,4 +65,54 @@ export async function saveSettings(values: Partial<Record<keyof Settings, string
     if (value === undefined) continue;
     await db.insert(options).values({ name, value }).onConflictDoUpdate({ target: options.name, set: { value } });
   }
+}
+
+/* ---------- Appearance: menus and widgets ---------- */
+
+export type MenuLink = { label: string; href: string };
+export type Appearance = {
+  menus: { primary: MenuLink[]; footerTopics: MenuLink[]; footerSite: MenuLink[] };
+  widgets: {
+    announcement: { enabled: boolean; text: string; href: string };
+    footerAbout: { title: string; text: string };
+    footerTopicsTitle: string;
+    footerSiteTitle: string;
+    copyright: string;
+  };
+};
+
+export const DEFAULT_APPEARANCE: Appearance = {
+  menus: { primary: site.nav, footerTopics: site.nav.slice(0, 4), footerSite: site.footer },
+  widgets: {
+    announcement: { enabled: false, text: "", href: "" },
+    footerAbout: { title: site.name, text: `${site.tagline}.` },
+    footerTopicsTitle: "Topics",
+    footerSiteTitle: "Site",
+    copyright: `© {year} ${site.name}. All rights reserved.`,
+  },
+};
+
+export const getAppearance = cache(async (): Promise<Appearance> => {
+  try {
+    const [row] = await db.select().from(options).where(eq(options.name, "appearance"));
+    if (!row) return DEFAULT_APPEARANCE;
+    const v = JSON.parse(row.value) as Partial<Appearance>;
+    return {
+      menus: { ...DEFAULT_APPEARANCE.menus, ...v.menus },
+      widgets: {
+        ...DEFAULT_APPEARANCE.widgets,
+        ...v.widgets,
+        announcement: { ...DEFAULT_APPEARANCE.widgets.announcement, ...v.widgets?.announcement },
+        footerAbout: { ...DEFAULT_APPEARANCE.widgets.footerAbout, ...v.widgets?.footerAbout },
+      },
+    };
+  } catch (err) {
+    console.warn(`[settings] appearance defaults: ${err instanceof Error ? err.message : String(err)}`);
+    return DEFAULT_APPEARANCE;
+  }
+});
+
+export async function saveAppearance(a: Appearance) {
+  const value = JSON.stringify(a);
+  await db.insert(options).values({ name: "appearance", value }).onConflictDoUpdate({ target: options.name, set: { value } });
 }
