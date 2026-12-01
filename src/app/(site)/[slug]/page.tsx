@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Pagination } from "@/components/pagination";
 import { PostCard, PostGrid } from "@/components/post-card";
 import { getCategoryBySlug, getPublishedBySlug, listPosts, relatedPosts } from "@/lib/content";
+import { applyRedirect } from "@/lib/redirects";
 import { readingTime, renderMarkdown } from "@/lib/markdown";
 import { site } from "@/lib/site";
 
@@ -34,10 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.seoTitle ?? post.title,
     description,
-    alternates: { canonical: `/${post.slug}/` },
+    alternates: { canonical: post.canonicalUrl || `/${post.slug}/` },
+    robots: post.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: post.type === "post" ? "article" : "website",
-      title: post.title,
+      title: post.seoTitle ?? post.title,
       description,
       images: post.featuredImage ? [post.featuredImage] : undefined,
       publishedTime: post.publishedAt?.toISOString(),
@@ -68,7 +70,10 @@ export default async function SlugPage({ params, searchParams }: Props) {
   }
 
   const row = await getPublishedBySlug(slug);
-  if (!row) notFound();
+  if (!row) {
+    await applyRedirect(`/${slug}/`);
+    notFound();
+  }
   const { post, category } = row;
   const { html, toc } = renderMarkdown(post.body);
 

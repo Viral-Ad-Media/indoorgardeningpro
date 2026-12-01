@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
+  experimental: {
+    // Media uploads are sent in 2.5 MB chunks; imports can be up to 3.5 MB.
+    serverActions: { bodySizeLimit: "4mb" },
+  },
   async redirects() {
     return [
       // Add the trailing slash to page URLs requested without one. This is a config redirect

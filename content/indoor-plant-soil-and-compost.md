@@ -1,20 +1,23 @@
 ---
 title: "Indoor Plant Soil and Compost: Choosing the Right Potting Mix"
 excerpt: "Garden soil doesn't belong in pots. Here's what goes into a good indoor potting mix, which mix suits which plants, and how compost fits in."
+focusKeyword: "indoor plant soil"
 category: plant-care
 image: /uploads/2022/05/indoor-plant-soil.jpg
-imageAlt: "Potting mix being added to a plant pot"
+imageAlt: "Indoor plant soil and potting mix being added to a plant pot"
 date: 2022-05-02
 updated: 2026-09-22
+seoTitle: "Indoor Plant Soil: 7 Best Mixes Matched to Your Plants"
+seoDescription: "Choose the right indoor plant soil: why garden soil fails in pots, what goes in a good potting mix, 7 mixes matched to plants, and where compost fits in."
 ---
 
-Soil is a plant's home, pantry and water tank. For indoor plants, the right potting mix needs to hold enough moisture, drain freely, and let air reach the roots. Get it wrong and even the healthiest plant will struggle.
+Soil is a plant's home, pantry and water tank. Good indoor plant soil needs to hold enough moisture, drain freely, and let air reach the roots. Get it wrong and even the healthiest plant will struggle.
 
-## Why you shouldn't use garden soil
+## Why garden soil isn't indoor plant soil
 
-Soil dug from the garden compacts in a pot, drains poorly and can bring in pests, weed seeds and diseases. Indoor plants need a **potting mix**: a lighter, sterile blend designed for containers.
+Soil dug from the garden compacts in a pot, drains poorly and can bring in pests, weed seeds and diseases. Indoor plants need a **[potting mix](https://en.wikipedia.org/wiki/Potting_soil)**: a lighter, sterile blend designed for containers. That is what we mean by indoor plant soil.
 
-## What's in a good potting mix
+## What's in good indoor plant soil
 
 Most potting mixes combine a few of these ingredients:
 
@@ -25,7 +28,7 @@ Most potting mixes combine a few of these ingredients:
 - **Compost or worm castings:** add organic matter and gentle nutrients.
 - **Sand or grit:** improve drainage for succulents and cacti.
 
-## Matching the mix to the plant
+## Matching indoor plant soil to the plant
 
 | Plants | Mix |
 |---|---|
@@ -66,7 +69,7 @@ A note on home "hacks": banana peels and coffee grounds are fine *in compost*, b
 
 ## When to refresh the soil
 
-Potting mix breaks down over time, becoming compacted and less able to drain. Refresh it:
+Indoor plant soil breaks down over time, becoming compacted and less able to drain. Refresh it:
 
 - **Every one to two years** for most houseplants, when you repot. See [how to repot indoor plants without stress](/repot-indoor-plants-without-stress/).
 - **When water runs straight through** or sits on top without soaking in.
@@ -74,4 +77,15 @@ Potting mix breaks down over time, becoming compacted and less able to drain. Re
 
 ## The takeaway
 
-Buy a quality potting mix suited to your plant, add perlite or bark for plants that like drainage, and use compost as a nutritious ingredient rather than the whole recipe.
+Buy a quality indoor plant soil suited to each plant, add perlite or bark for plants that like drainage, and use compost as a nutritious ingredient rather than the whole recipe.
+
+## Indoor plant soil FAQ
+
+**Can I reuse old indoor plant soil?**
+Yes, for tough plants, if it came from a healthy pot. Break up the clumps, remove old roots, mix in a third fresh potting mix and some perlite, and use it for pothos or spider plants. Throw away soil from any plant that had root rot or pests.
+
+**Why does my indoor plant soil smell bad?**
+A sour or rotten smell means the soil is staying waterlogged and roots are starting to rot. Check the drainage hole is clear, water less often and repot into fresh, airier mix if the roots are brown and mushy.
+
+**What is the white mould on top of indoor plant soil?**
+Usually a harmless fungus that grows on damp, organic-rich soil. Scrape it off, let the surface dry between waterings and improve airflow. If it keeps coming back, you are watering too often. See our guide to [watering cans and watering properly](/indoor-plant-watering-cans/).
