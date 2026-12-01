@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { db } from "@/db";
-import { posts } from "@/db/schema";
+import { categories, posts } from "@/db/schema";
+import { ArticleView } from "@/components/blog/article-view";
 import { renderMarkdown } from "@/lib/markdown";
 import { can } from "@/lib/roles";
 import { requireCap } from "@/lib/session";
@@ -19,6 +20,22 @@ export default async function PreviewPage({ params }: { params: Promise<{ id: st
   const [post] = await db.select().from(posts).where(eq(posts.id, id));
   if (!post) notFound();
   if (post.authorId !== session.user.id && !can(session.user, "edit_others_posts")) notFound();
+  const banner = (
+    <p className="mx-auto mt-6 max-w-6xl rounded-lg bg-sun/30 px-4 py-2 text-sm text-forest">
+      Preview of a {post.status === "published" ? "published" : post.status} {post.type}. Only signed-in editors can see this page.
+    </p>
+  );
+  if (post.type === "post") {
+    const category = post.categoryId
+      ? ((await db.select().from(categories).where(eq(categories.id, post.categoryId)))[0] ?? null)
+      : null;
+    return (
+      <>
+        <div className="px-4">{banner}</div>
+        <ArticleView post={post} category={category} related={[]} />
+      </>
+    );
+  }
   const { html } = renderMarkdown(post.body);
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">

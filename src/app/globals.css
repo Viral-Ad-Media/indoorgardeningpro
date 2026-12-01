@@ -18,6 +18,17 @@
   --color-ink: #1f2a27;
   --color-stone: #6b726f;
   --color-cream: #fbfaf6;
+  --color-paper: #f4f1e8;
+  --color-clay-50: #fbf0ea;
+  --color-clay-200: #efc3ad;
+  --color-clay-500: #c8693f;
+  --color-clay-600: #b25530;
+  --color-clay-700: #8f4325;
+  --color-lagoon-50: #e9f5f5;
+  --color-lagoon-200: #a9d9d8;
+  --color-lagoon-500: #258787;
+  --color-lagoon-600: #1c7070;
+  --color-lagoon-700: #165858;
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-lora), ui-serif, Georgia, serif;
 }
@@ -47,9 +58,108 @@ body {
   scroll-margin-top: 6rem;
 }
 
+.prose-article h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.9em;
+  letter-spacing: -0.01em;
+  margin-top: 2.2em;
+  padding-top: 1.1em;
+  border-top: 1px dashed var(--color-leaf-200);
+}
+
+.prose-article > :first-child h2:first-child,
+.prose-article > h2:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.prose-article h3 {
+  font-weight: 600;
+}
+
+.prose-article h3::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.5em;
+  border-radius: 0 999px 0 999px;
+  background: var(--color-leaf-500);
+  vertical-align: 0.08em;
+}
+
+.prose-article > p:first-of-type,
+.prose-article > .contents:first-child > p:first-child {
+  font-size: 1.15em;
+  color: var(--color-forest);
+}
+
+.prose-article img {
+  border-radius: 1.5rem;
+  width: 100%;
+  box-shadow: 0 20px 40px -28px rgb(22 48 42 / 0.5);
+}
+
+.prose-article a {
+  text-decoration-color: var(--color-leaf-300);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+
+.prose-article a:hover {
+  text-decoration-color: var(--color-sun);
+}
+
+/* Blockquotes read as a "grower's tip" callout. */
+.prose-article blockquote {
+  position: relative;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--color-leaf-50);
+  padding: 1.25em 1.5em 1.25em 4rem;
+  font-style: normal;
+  color: var(--color-forest);
+}
+
+.prose-article blockquote::before {
+  content: "🌿";
+  position: absolute;
+  left: 1.25rem;
+  top: 1.15em;
+  font-size: 1.4rem;
+}
+
+.prose-article blockquote p::before,
+.prose-article blockquote p::after {
+  content: none;
+}
+
 .prose-article table {
   display: block;
   overflow-x: auto;
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: inset 0 0 0 1px var(--color-leaf-100);
+  font-size: 0.9em;
+}
+
+.prose-article thead {
+  background: var(--color-leaf-50);
+}
+
+.prose-article thead th,
+.prose-article tbody td {
+  padding: 0.75em 1em;
+}
+
+.prose-article ul > li::marker {
+  color: var(--color-leaf-500);
+}
+
+.prose-article ol > li::marker {
+  color: var(--color-leaf-600);
+  font-weight: 700;
 }
 
 /* Blocks from the admin editor (gallery, columns, button, video embed); see src/lib/shortcodes.ts. */

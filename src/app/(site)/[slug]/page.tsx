@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Pagination } from "@/components/pagination";
-import { PostCard, PostGrid } from "@/components/post-card";
-import { getCategoryBySlug, getPublishedBySlug, listPosts, relatedPosts } from "@/lib/content";
+import { ArticleView } from "@/components/blog/article-view";
+import { BlogIndex } from "@/components/blog/blog-index";
+import { getCategoryBySlug, getPublishedBySlug, listPostsForIndex, relatedPosts, topicsWithCounts } from "@/lib/content";
+import { renderMarkdown } from "@/lib/markdown";
 import { applyRedirect } from "@/lib/redirects";
-import { readingTime, renderMarkdown } from "@/lib/markdown";
 import { site } from "@/lib/site";
 
 export const revalidate = 86400;
@@ -55,18 +53,11 @@ export default async function SlugPage({ params, searchParams }: Props) {
   const cat = await getCategoryBySlug(slug);
   if (cat) {
     const page = Math.max(1, Number((await searchParams).page) || 1);
-    const { rows, pages } = await listPosts({ categoryId: cat.id, page });
-    return (
-      <div className="mx-auto max-w-6xl px-4 py-14">
-        <p className="text-sm font-semibold uppercase tracking-widest text-leaf-600">Topic</p>
-        <h1 className="mt-2 text-4xl font-bold text-forest">{cat.name}</h1>
-        <p className="mt-3 max-w-2xl text-lg text-stone">{cat.description}</p>
-        <div className="mt-10">
-          <PostGrid rows={rows} />
-        </div>
-        <Pagination base={`/${cat.slug}/`} page={page} pages={pages} />
-      </div>
-    );
+    const [{ rows, pages, total }, topics] = await Promise.all([
+      listPostsForIndex({ categoryId: cat.id, page }),
+      topicsWithCounts(),
+    ]);
+    return <BlogIndex rows={rows} page={page} pages={pages} total={total} topics={topics} topic={cat} />;
   }
 
   const row = await getPublishedBySlug(slug);
@@ -75,9 +66,8 @@ export default async function SlugPage({ params, searchParams }: Props) {
     notFound();
   }
   const { post, category } = row;
-  const { html, toc } = renderMarkdown(post.body);
-
   if (post.type === "page") {
+    const { html } = renderMarkdown(post.body);
     return (
       <article className="mx-auto max-w-3xl px-4 py-14">
         <h1 className="text-4xl font-bold text-forest">{post.title}</h1>
@@ -102,63 +92,7 @@ export default async function SlugPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <article className="mx-auto max-w-6xl px-4 py-12">
-        <header className="mx-auto max-w-3xl text-center">
-          {category && (
-            <Link href={`/${category.slug}/`} className="text-sm font-semibold uppercase tracking-widest text-leaf-600 hover:text-leaf-800">
-              {category.name}
-            </Link>
-          )}
-          <h1 className="mt-3 text-3xl font-bold leading-tight text-forest sm:text-5xl">{post.title}</h1>
-          <p className="mt-4 text-lg text-stone">{post.excerpt}</p>
-          <p className="mt-4 text-sm text-stone">
-            {post.publishedAt && (
-              <time dateTime={post.publishedAt.toISOString()}>
-                Updated {post.updatedAt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-              </time>
-            )}
-            {" · "}
-            {readingTime(post.body)} min read
-          </p>
-        </header>
-
-        {post.featuredImage && (
-          <div className="relative mx-auto mt-10 aspect-[16/9] max-w-5xl overflow-hidden rounded-3xl bg-leaf-50">
-            <Image src={post.featuredImage} alt={post.featuredImageAlt ?? post.title} fill priority sizes="(min-width:1024px) 1024px, 100vw" className="object-cover" />
-          </div>
-        )}
-
-        <div className="mx-auto mt-12 grid max-w-5xl gap-10 lg:grid-cols-[1fr_16rem]">
-          <div className="prose prose-lg prose-article max-w-none" dangerouslySetInnerHTML={{ __html: html }} />
-          {toc.length > 2 && (
-            <aside className="order-first lg:order-last">
-              <nav aria-label="On this page" className="rounded-2xl bg-white p-5 ring-1 ring-leaf-100 lg:sticky lg:top-28">
-                <p className="text-sm font-semibold uppercase tracking-wide text-forest">On this page</p>
-                <ul className="mt-3 space-y-2 text-sm">
-                  {toc
-                    .filter((t) => t.depth === 2)
-                    .map((t) => (
-                      <li key={t.id}>
-                        <a href={`#${t.id}`} className="text-stone hover:text-leaf-700">{t.text}</a>
-                      </li>
-                    ))}
-                </ul>
-              </nav>
-            </aside>
-          )}
-        </div>
-      </article>
-
-      {related.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4">
-          <h2 className="text-2xl font-bold text-forest">Keep reading</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((p) => (
-              <PostCard key={p.id} post={p} category={category} />
-            ))}
-          </div>
-        </section>
-      )}
+      <ArticleView post={post} category={category} related={related} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
