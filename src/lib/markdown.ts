@@ -1,5 +1,7 @@
 import { marked } from "marked";
 import sanitizeHtml from "sanitize-html";
+import { isNofollowHost } from "./seo/links";
+import { expandShortcodes } from "./shortcodes";
 
 /**
  * Article bodies are stored as Markdown and rendered on the server.
@@ -16,10 +18,18 @@ export function renderMarkdown(md: string): { html: string; toc: TocItem[] } {
     return `<h${depth} id="${id}">${text}</h${depth}>`;
   };
 
-  const raw = marked.parse(md, { renderer, async: false, gfm: true }) as string;
+  // Gallery, columns, button and video embed blocks (see lib/shortcodes.ts).
+  const raw = expandShortcodes(md, (fragment) => marked.parse(fragment, { renderer, async: false, gfm: true }) as string);
   const html = sanitizeHtml(raw, {
-    allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2", "figure", "figcaption"]),
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2", "figure", "figcaption", "iframe"]),
+    allowedClasses: {
+      div: ["wp-gallery", "wp-columns", "wp-column", "wp-embed", "cols-2", "cols-3", "cols-4"],
+      p: ["wp-button-wrap", "align-left", "align-center", "align-right"],
+      a: ["wp-button", "primary", "outline"],
+    },
+    allowedIframeHostnames: ["www.youtube-nocookie.com", "player.vimeo.com"],
     allowedAttributes: {
+      iframe: ["src", "title", "loading", "allow", "allowfullscreen"],
       a: ["href", "title", "rel", "target"],
       img: ["src", "alt", "title", "width", "height", "loading"],
       h2: ["id"],
@@ -35,13 +45,16 @@ export function renderMarkdown(md: string): { html: string; toc: TocItem[] } {
         attribs: { ...attribs, loading: "lazy" },
       }),
       a: (tagName, attribs) => {
-        const external = /^https?:\/\//.test(attribs.href ?? "");
-        return {
-          tagName,
-          attribs: external
-            ? { ...attribs, rel: "noopener nofollow", target: "_blank" }
-            : attribs,
-        };
+        const href = attribs.href ?? "";
+        if (!/^https?:\/\//.test(href)) return { tagName, attribs };
+        let host = "";
+        try {
+          host = new URL(href).hostname;
+        } catch {}
+        // External links are followed (Rank Math wants at least one DoFollow link to
+        // an authoritative source); affiliate links are marked as sponsored.
+        const rel = isNofollowHost(host) ? "sponsored nofollow noopener" : "noopener";
+        return { tagName, attribs: { ...attribs, rel, target: "_blank" } };
       },
     },
   });

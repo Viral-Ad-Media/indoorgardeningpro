@@ -1,10 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { getAppearance } from "@/lib/settings";
 import { MobileNav } from "./mobile-nav";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const { menus, widgets } = await getAppearance();
+  const nav = menus.primary;
   return (
+    <>
+    {widgets.announcement.enabled && widgets.announcement.text && (
+      <div className="bg-sun px-4 py-2 text-center text-sm font-medium text-forest">
+        {widgets.announcement.href ? (
+          <Link href={widgets.announcement.href} className="underline-offset-2 hover:underline">{widgets.announcement.text}</Link>
+        ) : (
+          widgets.announcement.text
+        )}
+      </div>
+    )}
     <header className="sticky top-0 z-40 border-b border-leaf-100 bg-white/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:h-20">
         <Link href="/" className="shrink-0" aria-label={`${site.name} home`}>
@@ -12,7 +25,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-1 text-sm font-medium text-forest">
-            {site.nav.map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -24,8 +37,9 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <MobileNav items={site.nav} />
+        <MobileNav items={nav} />
       </div>
     </header>
+    </>
   );
 }

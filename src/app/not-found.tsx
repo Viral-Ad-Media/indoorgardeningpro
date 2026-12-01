@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { SiteChrome } from "@/components/site-chrome";
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
       <p className="text-sm font-semibold uppercase tracking-widest text-leaf-600">404</p>
       <h1 className="mt-3 text-3xl font-bold text-forest">This page didn&apos;t take root</h1>
@@ -10,5 +12,6 @@ export default function NotFound() {
         Browse all articles
       </Link>
     </div>
+    </SiteChrome>
   );
 }
