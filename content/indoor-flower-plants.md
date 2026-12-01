@@ -1,20 +1,23 @@
 ---
 title: "Indoor Flower Plants: 10 Houseplants That Bloom Indoors"
 excerpt: "Want colour as well as green? These flowering houseplants bloom reliably indoors, with simple tips to get them flowering again next year."
+focusKeyword: "indoor flower plants"
 category: plant-guide
 image: /uploads/2022/04/indoor-flower-plants.jpg
-imageAlt: "Flowering houseplants on a windowsill"
+imageAlt: "Indoor flower plants blooming on a windowsill"
 date: 2022-04-06
 updated: 2026-09-10
+seoTitle: "Indoor Flower Plants: 10 Beautiful Houseplants That Bloom"
+seoDescription: "10 beautiful indoor flower plants that bloom without a greenhouse, from African violets to orchids, and how to get each one to flower again indoors."
 ---
 
-Foliage plants are easy, but nothing brightens a room like flowers. These houseplants bloom indoors without a greenhouse. Most need one thing above all: **more light than leafy plants**. A bright windowsill is usually the key to getting flowers.
+Foliage plants are easy, but nothing brightens a room like flowers. These ten indoor flower plants bloom without a greenhouse. Most need one thing above all: **more light than leafy plants**. A bright windowsill is usually the key to getting flowers from indoor flower plants. If yours is shady, read our guide to [indoor plant light](/best-indoor-plant-light/) first.
 
 ## 1. African violet (Saintpaulia)
 
 ![African violet in bloom](/uploads/2022/04/african-violet.jpg)
 
-Compact plants with velvety leaves and purple, pink or white flowers almost all year round. Give them bright, indirect light and water from below with room-temperature water, keeping the leaves dry.
+Compact plants with velvety leaves and purple, pink or white flowers almost all year round. Give them bright, indirect light and water from below with room-temperature water, keeping the leaves dry. The [African violet](https://en.wikipedia.org/wiki/Saintpaulia) is native to the cloud forests of Tanzania and Kenya, which explains its love of warmth and gentle light.
 
 ## 2. Anthurium
 
@@ -66,14 +69,25 @@ Clusters of orange trumpet flowers in late winter or spring. It is tough and lon
 
 A spiny succulent that flowers almost continuously in a sunny window. It handles dry air and infrequent watering. Its sap is irritating, so wear gloves when handling it.
 
-## How to get houseplants to flower
+## How to get indoor flower plants to bloom
 
-- **Give more light.** This is the number one reason indoor plants don't bloom.
+- **Give more light.** This is the number one reason indoor flower plants don't bloom.
 - **Feed with a fertilizer suited to flowering plants** during the growing season. See [indoor plant fertilizer](/indoor-plant-fertilizer/).
 - **Respect rest periods.** Many bloomers need a cooler or darker spell to set buds.
 - **Don't over-pot.** Several flowering plants bloom better when slightly root-bound.
 - **Deadhead** faded flowers to keep the plant tidy and encourage more.
 
-## Pet safety
+## Indoor flower plants and pet safety
 
 Kalanchoe, cyclamen, clivia, peace lily, anthurium and crown of thorns are toxic to pets. African violets, moth orchids, bromeliads and Christmas cactus are generally considered pet-safe.
+
+## Indoor flower plants FAQ
+
+**Which indoor flower plants bloom the longest?**
+African violets, anthuriums and moth orchids. With good light, an African violet can flower for most of the year, and a single orchid flower spike often lasts two to three months.
+
+**Why won't my indoor flower plants rebloom?**
+Usually not enough light, too much nitrogen-rich feed, or a missed rest period. Move the plant to your brightest window, switch to a fertilizer for flowering plants and give it the cool or dark spell it needs (see the Christmas cactus and clivia notes above).
+
+**Can indoor flower plants grow in low light?**
+A few can. The peace lily is the most reliable bloomer in medium to low light. Most other indoor flower plants need a bright window or a grow light to flower well.

@@ -11,7 +11,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
     "create-admin": "tsx --env-file-if-exists=.env.local scripts/create-admin.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seo:audit": "tsx --env-file-if-exists=.env.local scripts/seo-audit.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Lora, Poppins } from "next/font/google";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -27,19 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${poppins.variable} ${lora.variable}`}>
-      <body className="font-sans antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" className="min-h-[60vh]">
-          {children}
-        </main>
-        <SiteFooter />
-      </body>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

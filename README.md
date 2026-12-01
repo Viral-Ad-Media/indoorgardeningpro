@@ -5,6 +5,7 @@ The rebuilt indoorgardeningpro.com: a Next.js site that replaces the old (compro
 - **Next.js 15** (App Router) + **Tailwind CSS 4**
 - **Neon Postgres** via Drizzle ORM
 - **Better Auth** (email and password) for the editor area at `/admin/`
+- A **WordPress-style admin** at `/admin/` with a built-in **Rank Math-style SEO** panel and publish gate
 - Articles stored as Markdown in the database, rendered and sanitized on the server
 
 Nothing from the old WordPress backup is used except clean, verified image files in `public/uploads/`. All articles in `content/` were written fresh.
@@ -31,6 +32,8 @@ Then open http://localhost:3000 and sign in at http://localhost:3000/sign-in/.
 | `BETTER_AUTH_URL` | Public site URL, e.g. `https://indoorgardeningpro.com` |
 | `NEXT_PUBLIC_SITE_URL` | Same as above; used for canonical URLs and the sitemap |
 | `ALLOW_SIGNUP` | Leave unset. Public sign-up is off; editors are created with `npm run create-admin`. |
+| `RESEND_API_KEY` | Optional. Sends "Lost your password?" emails through [Resend](https://resend.com). Without it, reset links are only written to the server log. |
+| `MAIL_FROM` | Sender for those emails, e.g. `Indoor Gardening Pro <no-reply@indoorgardeningpro.com>` (a domain verified in Resend). |
 
 ## Deploying (Vercel)
 
@@ -51,9 +54,40 @@ The build no longer fails if the database is empty or unreachable: pages that ar
 time (`/` and `/sitemap.xml`) render with no articles and log a warning, then fill in on their next
 revalidation. Runtime database errors are still thrown as usual.
 
+## Admin (`/admin/`)
+
+Laid out like WordPress: admin bar, collapsible left menu, list tables with bulk actions, and the classic editor.
+
+| Menu | What you can do |
+|---|---|
+| Dashboard | At a Glance, recent activity, Rank Math overview (average score, posts below the threshold), Quick Draft |
+| Posts / Pages | List, search, filter, bulk edit (category, tags, status), trash/restore. Editor with Visual/Text tabs, media, galleries, columns, buttons, YouTube/Vimeo embeds, affiliate product boxes, revisions and autosave, table of contents toggle |
+| Media | Library grid, uploads up to 32 MB (sent in chunks), alt text, crop, rotate, flip and scale |
+| Affiliate Products | Product image, affiliate URL (image, name and button all link to it), price, rating, badge, pros/cons, layout (card, horizontal, compact), button text and accent colour, live preview. Insert with `[product id="N"]` |
+| Appearance | Menus (header and footer links) and Widgets (announcement bar, footer text, copyright) |
+| Users | Administrator, Editor, Author, Contributor and Subscriber roles, password reset emails |
+| Tools | Import (WordPress WXR export or this site's JSON) and Export (JSON) |
+| Settings | General, Reading (posts per page, discourage search engines), Permalinks |
+| Rank Math SEO | SEO Analyzer (every post's score and top issues, recalculate), Redirections (permanent or temporary, with hit counts), General Settings (minimum score and enforcement) |
+
+### SEO scoring and the publish gate
+
+Every post is scored 0 to 100 with Rank Math's test list and weights (`src/lib/seo/analyze.ts`): focus keyword in the SEO title,
+meta description, URL, first 10% and subheadings; content length; keyword density; image alt text; internal and external
+links; title readability (keyword near the start, number, power and sentiment words); table of contents and short paragraphs.
+The extra checks from the n8n content pipeline (no H1 in the body, keyword in the final section, secondary keyword use,
+title and meta length) are shown too but don't change the score.
+
+By default a post needs **80** to publish. Below that, Publish saves it as a draft and Update is refused, with the failing
+checks listed. Change the minimum, or switch to "warn only", in Rank Math SEO > General Settings. Pages are never blocked.
+
+`npm run seo:audit` checks every article in `content/` (or `-- --db` for the database) and exits non-zero if a published
+post is under 80. All 19 seed articles currently score 91 to 94.
+
 ## Content
 
-- `content/*.md`: the seed articles and pages. Front matter sets title, excerpt, topic (`category`), featured image and dates. File name = URL slug.
+- `content/*.md`: the seed articles and pages. Front matter sets title, excerpt, topic (`category`), featured image and alt text, dates, and the Rank Math fields `focusKeyword`, `seoTitle` and `seoDescription` (optional: `tags`, `toc: false`). File name = URL slug.
+- Seeding also registers the images in `public/uploads/` in the Media Library and calculates every post's SEO score.
 - After seeding, edit content in `/admin/`. Re-running `db:seed` overwrites articles that share a slug with a file in `content/`.
 
 ## URLs
@@ -61,6 +95,7 @@ revalidation. Runtime database errors are still thrown as usual.
 - Articles, pages and topic hubs live at `/<slug>/`, matching the old WordPress URLs.
 - Old dated permalinks (`/2022/04/16/<slug>/`) 301 to `/<slug>/`.
 - `/wp-admin/` and `/wp-login.php` redirect to the new sign-in.
+- Redirects added in Rank Math SEO > Redirections apply to URLs that would otherwise 404. They are looked up only then, so normal page views never query them.
 
 ## Scripts
 
@@ -70,4 +105,5 @@ revalidation. Runtime database errors are still thrown as usual.
 | `npm run db:generate` | Create a migration after editing `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations |
 | `npm run db:seed` | Load `content/` into the database |
-| `npm run create-admin` | Create or reset an editor account |
+| `npm run create-admin` | Create or reset an administrator account |
+| `npm run seo:audit` | Score every article with the Rank Math rules; fails if a published post is under 80 |

@@ -1,20 +1,23 @@
 ---
 title: "Indoor Vegetable Plants: What You Can Really Grow Inside"
 excerpt: "Salad leaves, spring onions, cherry tomatoes and chillies can all grow indoors. Here's what works, what doesn't, and how to get a real harvest."
+focusKeyword: "indoor vegetable plants"
 category: plant-guide
 image: /uploads/2022/04/indoor-vegetable-plants.jpg
-imageAlt: "Vegetable seedlings growing in pots indoors"
+imageAlt: "Indoor vegetable plants and seedlings growing in pots"
 date: 2022-04-07
 updated: 2026-09-16
+seoTitle: "Indoor Vegetable Plants: 10 Easy Crops to Grow Inside"
+seoDescription: "10 indoor vegetable plants you can really grow inside, from easy salad leaves to cherry tomatoes, plus the light, pots and feeding each one needs."
 ---
 
-Growing vegetables indoors is very doable, as long as you pick the right crops and give them enough light. Leafy greens and compact plants do well; sprawling crops like pumpkins and corn belong outdoors.
+Growing indoor vegetable plants is very doable, as long as you pick the right crops and give them enough light. Leafy greens and compact plants do well; sprawling crops like pumpkins and corn belong outdoors.
 
-## Light comes first
+## Light for indoor vegetable plants comes first
 
-Vegetables need much more light than houseplants. A very sunny south-facing window can work for leafy greens, but for fruiting crops like tomatoes and peppers you will almost certainly need a grow light running 14–16 hours a day. See [the best indoor plant light](/best-indoor-plant-light/).
+Indoor vegetable plants need much more light than houseplants. A very sunny south-facing window can work for leafy greens, but for fruiting crops like tomatoes and peppers you will almost certainly need a grow light running 14–16 hours a day. See [the best indoor plant light](/best-indoor-plant-light/).
 
-## Easiest: leafy greens
+## Easiest indoor vegetable plants: leafy greens
 
 ### Lettuce and salad leaves
 
@@ -62,7 +65,7 @@ Quick (around four weeks), compact and great for a sunny windowsill or under lig
 
 Possible in a large container or grow bag in a bright spot, but they take a lot of space for a modest harvest. A fun project rather than a practical one.
 
-## Harder: fruiting crops
+## Harder indoor vegetable plants: fruiting crops
 
 These need strong light, warmth and hand pollination, but they're very satisfying.
 
@@ -78,15 +81,15 @@ Pick a compact "dwarf" or "micro" variety bred for containers. Give it 14–16 h
 
 Chillies are well suited to indoor growing. They like warmth and bright light, and compact varieties stay small. Hand-pollinate with a small paintbrush.
 
-## Containers and soil
+## Containers and soil for indoor vegetable plants
 
-- Use pots with drainage holes, sized to the crop: small for herbs and greens, large for tomatoes.
+- Use pots with drainage holes, sized to the crop (the same principles as any [container garden](https://en.wikipedia.org/wiki/Container_garden)): small for herbs and greens, large for tomatoes.
 - Use a rich potting mix with some compost. See [indoor plant soil and compost](/indoor-plant-soil-and-compost/).
 - Vertical planters and tiered stands make good use of limited space.
 
 ## Feeding and watering
 
-- Vegetables are hungry. Feed every one to two weeks during active growth with a balanced liquid fertilizer, or a high-potassium feed once fruiting crops start flowering. See [indoor plant fertilizer](/indoor-plant-fertilizer/).
+- Indoor vegetable plants are hungry. Feed every one to two weeks during active growth with a balanced liquid fertilizer, or a high-potassium feed once fruiting crops start flowering. See [indoor plant fertilizer](/indoor-plant-fertilizer/).
 - Keep soil evenly moist but never waterlogged. Containers dry out faster than garden beds, especially under grow lights.
 
 ## Common problems
@@ -98,3 +101,14 @@ Chillies are well suited to indoor growing. They like warmth and bright light, a
 ## Want to skip the soil?
 
 Leafy greens and herbs grow especially fast in a [hydroponic system](/hydroponic-garden-indoors/), which can be a cleaner option for a kitchen counter.
+
+## Indoor vegetable plants FAQ
+
+**What are the easiest indoor vegetable plants for beginners?**
+Loose-leaf lettuce, spring onions regrown from roots, radishes and microgreens. All four grow fast, stay compact and tolerate a bright windowsill without a grow light for much of the year.
+
+**How much light do indoor vegetable plants need?**
+Leafy greens need at least six hours of bright light, or 12–14 hours under an LED. Fruiting indoor vegetable plants such as tomatoes and chillies need 14–16 hours of strong light, which almost always means a grow light.
+
+**Can I grow indoor vegetable plants all year?**
+Yes, with a grow light. Leafy greens and herbs grow well through winter under lights, and a cool room actually suits spinach and kale.

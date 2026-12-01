@@ -1,20 +1,23 @@
 ---
 title: "Best Low-Light Indoor Plants for Dim Rooms"
 excerpt: "No bright windows? These tough, attractive plants cope with low light and still look good, as long as you avoid the one mistake that kills most of them."
+focusKeyword: "low-light indoor plants"
 category: plant-guide
 image: /uploads/2026/07/best-low-light-indoor-plants-thumbnail.jpg
-imageAlt: "Low-light houseplants in a dim corner of a room"
+imageAlt: "Low-light indoor plants in a dim corner of a room"
 date: 2026-07-14
 updated: 2026-10-05
+seoTitle: "Low-Light Indoor Plants: 10 Best Picks for Dim Rooms"
+seoDescription: "The 10 best low-light indoor plants for dim rooms, hallways and bathrooms, plus the one watering mistake that kills most shade-tolerant houseplants."
 ---
 
-Every home has a corner that doesn't get much sun: a hallway, a bathroom with frosted glass, an office far from the window. The good news is that plenty of plants evolved on shady forest floors and are perfectly happy there.
+Every home has a corner that doesn't get much sun: a hallway, a bathroom with frosted glass, an office far from the window. The good news is that plenty of plants evolved on shady forest floors and are perfectly happy there. These are the best low-light indoor plants we know, ranked roughly from toughest to fussiest.
 
-One thing to know first: **low light is not no light.** If you can comfortably read a book in the spot during the day without switching on a lamp, most of the plants below will cope. A windowless room needs a grow light.
+One thing to know first: **low light is not no light.** If you can comfortably read a book in the spot during the day without switching on a lamp, most of the plants below will cope. A windowless room needs a grow light, because even the toughest low-light indoor plants still need some light to make food. Our guide to [indoor plant light](/best-indoor-plant-light/) explains the options.
 
-## The one mistake to avoid
+## The one mistake that kills low-light indoor plants
 
-Plants in low light grow slowly, so they use water slowly. Overwatering is by far the most common way people kill low-light plants. Always let the top few centimetres of soil dry out before watering, and use a pot with a drainage hole.
+Plants in low light grow slowly, so they use water slowly. Overwatering is by far the most common way people kill low-light indoor plants. Always let the top few centimetres of soil dry out before watering, and use a pot with a drainage hole.
 
 ## 1. Pothos (Epipremnum aureum)
 
@@ -62,7 +65,7 @@ Its patterned leaves fold up at night like hands in prayer. It likes moderate hu
 
 Boston ferns and button ferns are naturally shade plants. They need more humidity than most on this list, so they do well in bathrooms. See our guide to [humidity for indoor plants](/humidity-for-your-indoor-plants/).
 
-## Quick care tips for dim rooms
+## Care tips for low-light indoor plants
 
 - **Water less often** than you would in a bright room.
 - **Dust the leaves** every few weeks so they can use every bit of light.
@@ -72,4 +75,15 @@ Boston ferns and button ferns are naturally shade plants. They need more humidit
 
 ## Pet safety
 
-Several popular low-light plants, including pothos, philodendron, peace lily, ZZ plant, snake plant and Chinese evergreen, are toxic to cats and dogs if chewed. If you have pets, the parlor palm, cast iron plant, prayer plant and Boston fern are generally considered safer choices.
+Several popular low-light plants, including pothos, philodendron, peace lily, ZZ plant, snake plant and Chinese evergreen, are toxic to cats and dogs if chewed. The ASPCA keeps a searchable [list of toxic and non-toxic plants](https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants) if you want to check a specific species. If you have pets, the parlor palm, cast iron plant, prayer plant and Boston fern are generally considered safer choices.
+
+## Low-light indoor plants FAQ
+
+**Which low-light indoor plants are hardest to kill?**
+The ZZ plant, snake plant and cast iron plant. All three store water, grow slowly and forgive weeks of neglect, as long as you don't keep the soil wet.
+
+**Do low-light indoor plants need fertilizer?**
+Only a little. Because they grow slowly in shade, feed at half strength once a month in spring and summer and not at all in winter. Too much feed burns roots that are barely using it.
+
+**Will low-light indoor plants grow faster in brighter light?**
+Usually, yes. "Low light" means they tolerate shade, not that they prefer it. Most of the plants above grow fuller and faster in bright, indirect light, so move them closer to a window if you want more growth.

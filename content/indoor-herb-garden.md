@@ -1,22 +1,25 @@
 ---
 title: "Indoor Herb Garden: How to Grow Fresh Herbs on Your Windowsill"
 excerpt: "Fresh basil, mint and chives all year round. Which herbs grow best indoors, how much light they need, and how to harvest so they keep producing."
+focusKeyword: "indoor herb garden"
 category: plant-guide
 image: /uploads/2022/04/indoor-herb-garden.jpg
-imageAlt: "Potted herbs growing on a kitchen windowsill"
+imageAlt: "Indoor herb garden with potted herbs on a kitchen windowsill"
 date: 2022-04-05
 updated: 2026-09-18
+seoTitle: "Indoor Herb Garden: 8 Easy Herbs for a Fresh Windowsill"
+seoDescription: "Grow an indoor herb garden on your windowsill: the 8 easiest herbs to start with, the light they need, and how to harvest for a steady fresh supply."
 ---
 
 An indoor herb garden is one of the most rewarding things you can grow. It takes up very little space, saves money, and puts fresh flavour within arm's reach of the stove.
 
-## The secret: light
+## The secret to an indoor herb garden: light
 
-Most culinary herbs come from sunny places. Indoors, they need **at least six hours of bright light a day**, which means a south- or west-facing window, or a grow light. A dim kitchen will give you weak, leggy herbs with little flavour.
+Most culinary [herbs](https://en.wikipedia.org/wiki/Herb) come from sunny Mediterranean hillsides. Indoors, they need **at least six hours of bright light a day**, which means a south- or west-facing window, or a grow light. A dim kitchen will give you an indoor herb garden of weak, leggy herbs with little flavour.
 
 If your windows aren't bright enough, a small LED grow light 15–30 cm above the herbs for 12–14 hours a day makes a huge difference. See [the best indoor plant light](/best-indoor-plant-light/).
 
-## The best herbs to grow indoors
+## The best herbs for an indoor herb garden
 
 ### Basil
 
@@ -64,7 +67,7 @@ Hardy and easy, with a stronger flavour when grown in bright light and kept slig
 
 These also grow well indoors. Sage and bay like sun and dry conditions; chervil prefers a cooler, slightly shadier spot.
 
-## Pots and soil
+## Pots and soil for your indoor herb garden
 
 - Use pots with drainage holes. Herbs hate wet feet.
 - Use a light, free-draining potting mix. For rosemary, thyme and sage, mix in some perlite or grit.
@@ -83,7 +86,7 @@ Check the soil with your finger. Water when the top 2–3 cm is dry, until water
 
 ## Feeding
 
-Herbs don't need much. A half-strength liquid fertilizer every four weeks in spring and summer is plenty. Overfeeding produces lush growth with weaker flavour. See [indoor plant fertilizer](/indoor-plant-fertilizer/).
+An indoor herb garden doesn't need much feeding. A half-strength liquid fertilizer every four weeks in spring and summer is plenty. Overfeeding produces lush growth with weaker flavour. See [indoor plant fertilizer](/indoor-plant-fertilizer/).
 
 ## Troubleshooting
 
@@ -92,4 +95,15 @@ Herbs don't need much. A half-strength liquid fertilizer every four weeks in spr
 - **Tiny flies around the soil:** fungus gnats from wet soil. See [preventing indoor plant pests](/prevent-indoor-plant-pests/).
 - **Supermarket basil dying quickly:** those pots are crowded with many seedlings. Split the clump into three or four smaller pots and they'll last much longer.
 
-Want to go further? Try growing herbs without soil in a [hydroponic system](/hydroponic-garden-indoors/).
+Want to take your indoor herb garden further? Try growing herbs without soil in a [hydroponic system](/hydroponic-garden-indoors/).
+
+## Indoor herb garden FAQ
+
+**Can I grow an indoor herb garden without a sunny window?**
+Yes, with a grow light. A small LED bar 15–30 cm above the pots for 12–14 hours a day grows better basil than most north-facing windowsills. Mint, chives and parsley cope best with less light.
+
+**Which herbs grow best together indoors?**
+Group by water needs. Basil, parsley, chives and mint like evenly moist soil; rosemary, thyme, sage and oregano prefer to dry out between waterings. Planting the two groups in separate containers keeps your indoor herb garden healthy.
+
+**How long does an indoor herb garden last?**
+Perennial herbs such as chives, thyme, oregano and rosemary can keep going for years if you repot them each spring. Basil and coriander are annuals, so sow a fresh pot every couple of months for a steady supply.

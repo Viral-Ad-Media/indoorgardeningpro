@@ -51,3 +51,27 @@ body {
   display: block;
   overflow-x: auto;
 }
+
+/* Blocks from the admin editor (gallery, columns, button, video embed); see src/lib/shortcodes.ts. */
+.wp-gallery { display: grid; gap: 0.75rem; margin: 1.5em 0; }
+.wp-gallery.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wp-gallery.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wp-gallery.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.wp-gallery p { display: contents; }
+.wp-gallery img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0.75rem; margin: 0 !important; }
+@media (max-width: 640px) { .wp-gallery.cols-3, .wp-gallery.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.wp-columns { display: grid; gap: 1.5rem; margin: 1.5em 0; }
+@media (min-width: 768px) {
+  .wp-columns.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wp-columns.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wp-columns.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.wp-column > :first-child { margin-top: 0; }
+.wp-button-wrap.align-center { text-align: center; }
+.wp-button-wrap.align-right { text-align: right; }
+.wp-button { display: inline-block; border-radius: 9999px; padding: 0.7em 1.6em; font-weight: 600; text-decoration: none !important; }
+.wp-button.primary { background: var(--color-leaf-700); color: #fff !important; }
+.wp-button.primary:hover { background: var(--color-leaf-800); }
+.wp-button.outline { border: 2px solid var(--color-leaf-700); color: var(--color-leaf-700) !important; }
+.wp-embed { position: relative; aspect-ratio: 16 / 9; margin: 1.5em 0; border-radius: 1rem; overflow: hidden; background: #000; }
+.wp-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
