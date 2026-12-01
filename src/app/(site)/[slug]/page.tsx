@@ -9,7 +9,13 @@ import { applyRedirect } from "@/lib/redirects";
 import { readingTime, renderMarkdown } from "@/lib/markdown";
 import { site } from "@/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 86400;
+
+// Nothing is built ahead of time, so the build never needs the database: each page is
+// rendered on its first visit, then cached (see revalidate above).
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = {
   params: Promise<{ slug: string }>;

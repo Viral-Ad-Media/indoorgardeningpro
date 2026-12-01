@@ -4,7 +4,7 @@ import { PostGrid } from "@/components/post-card";
 import { getCategories, listPosts } from "@/lib/content";
 import { site } from "@/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 86400;
 
 export default async function HomePage() {
   const [{ rows }, cats] = await Promise.all([listPosts({ limit: 7 }), getCategories()]);
