@@ -107,3 +107,9 @@ post is under 80. All 19 seed articles currently score 91 to 94.
 | `npm run db:seed` | Load `content/` into the database |
 | `npm run create-admin` | Create or reset an administrator account |
 | `npm run seo:audit` | Score every article with the Rank Math rules; fails if a published post is under 80 |
+
+## Automation API
+
+`/api/automation` is a small JSON API for scheduled jobs: list and read articles, add affiliate products, update an article body, save a new draft, and refresh cached pages. It is off until `AUTOMATION_TOKEN` is set (32+ characters, `openssl rand -hex 32`); callers send `Authorization: Bearer <token>`.
+
+It never publishes, unpublishes, deletes or renames anything. Body updates return the previous body, and a body more than 40% shorter than the current one is refused unless `allowShrink` is sent. The routes are listed at the top of `src/lib/automation/handler.ts`, which is the same file in every site in the network; `src/lib/automation/site.ts` holds what is specific to this site.
