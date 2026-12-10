@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    // Vercel bills each generated image variant. Keep a variant for 31 days once it has
+    // been made. The default is far shorter, so the same images were regenerated all month.
+    minimumCacheTTL: 2678400,
+  },
   // Match the old WordPress URLs, which all ended in a slash.
   // (The first entry in redirects() adds the slash, and exempts API routes such as Better Auth.)
   trailingSlash: true,
