@@ -39,16 +39,22 @@ Then open http://localhost:3000 and sign in at http://localhost:3000/sign-in/.
 
 1. Import the repo in Vercel. The Vercel Neon integration sets `DATABASE_URL` for you.
 2. Add `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` and `NEXT_PUBLIC_SITE_URL` (Production and Preview).
-3. Create the tables and load the content once, from your machine, against the production database:
+3. Deploy. Every production build runs `scripts/deploy-db.ts` before `next build`: it applies pending
+   migrations from `/drizzle`, and while the database holds no posts it loads `/content` (topics, articles,
+   pages, media library). Once posts exist the seed is skipped, so edits made in `/admin/` are never
+   overwritten. Preview builds skip it because they share the production database. Set
+   `DB_SETUP_ON_BUILD=0` in Vercel to switch it off, or `=1` to force it on (e.g. locally).
+   Then create your admin account from your machine:
 
    ```bash
    npx vercel link && npx vercel env pull .env.local --environment=production
-   npm run db:migrate
-   npm run db:seed
    ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='a long password' ADMIN_NAME='Your Name' npm run create-admin
    ```
 
-4. Redeploy so the home page and sitemap are built with the content, then point the domain at Vercel.
+   You can still run `npm run db:migrate` and `npm run db:seed` by hand; `db:seed` overwrites posts with
+   the Markdown versions.
+
+4. Point the domain at Vercel.
 
 The build no longer fails if the database is empty or unreachable: pages that are prerendered at build
 time (`/` and `/sitemap.xml`) render with no articles and log a warning, then fill in on their next
