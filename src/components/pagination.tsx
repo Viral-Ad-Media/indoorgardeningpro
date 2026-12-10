@@ -1,8 +1,25 @@
 import Link from "next/link";
 
-export function Pagination({ base, page, pages, query = "" }: { base: string; page: number; pages: number; query?: string }) {
+/**
+ * `pathPages` links to /base/page/N/ instead of /base/?page=N. Pages cached with ISR (the topic
+ * hubs) can't read the query string, so they paginate by path.
+ */
+export function Pagination({
+  base,
+  page,
+  pages,
+  query = "",
+  pathPages = false,
+}: {
+  base: string;
+  page: number;
+  pages: number;
+  query?: string;
+  pathPages?: boolean;
+}) {
   if (pages <= 1) return null;
   const href = (p: number) => {
+    if (pathPages) return p > 1 ? `${base}page/${p}/` : base;
     const params = new URLSearchParams(query);
     if (p > 1) params.set("page", String(p));
     const qs = params.toString();
