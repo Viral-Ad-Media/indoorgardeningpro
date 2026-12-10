@@ -2,9 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    // Vercel bills each generated image variant. Keep a variant for 31 days once it has
-    // been made. The default is far shorter, so the same images were regenerated all month.
-    minimumCacheTTL: 2678400,
+    // Serve images as they are, straight from the CDN. Vercel's image optimizer has a monthly
+    // quota; once the Hobby quota ran out every new variant came back 402 and thumbnails broke.
+    // The uploads are already web-sized JPEGs, so the optimizer buys little here.
+    unoptimized: true,
   },
   // Match the old WordPress URLs, which all ended in a slash.
   // (The first entry in redirects() adds the slash, and exempts API routes such as Better Auth.)
