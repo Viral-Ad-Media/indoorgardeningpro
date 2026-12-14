@@ -78,7 +78,7 @@ export function BlogIndex({ rows, page, pages, total, topics, topic = null }: Pr
           </div>
         )}
 
-        <Pagination base={base} page={page} pages={pages} />
+        <Pagination base={base} page={page} pages={pages} pathPages={!!topic} />
       </div>
     </>
   );

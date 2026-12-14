@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/blog/article-view";
-import { BlogIndex } from "@/components/blog/blog-index";
-import { getCategoryBySlug, getPublishedBySlug, listPostsForIndex, relatedPosts, topicsWithCounts } from "@/lib/content";
+import { TopicPage } from "@/components/blog/topic-page";
+import { getCategoryBySlug, getPublishedBySlug, relatedPosts } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
 import { applyRedirect } from "@/lib/redirects";
 import { site } from "@/lib/site";
@@ -17,7 +17,6 @@ export function generateStaticParams() {
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -46,19 +45,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function SlugPage({ params, searchParams }: Props) {
+export default async function SlugPage({ params }: Props) {
   const { slug } = await params;
 
   // Category hubs keep their old WordPress URLs (/plant-guide/, /plant-care/, /green-house/).
+  // This page is cached (ISR), so it can't read ?page=; later pages live at /plant-care/page/2/.
   const cat = await getCategoryBySlug(slug);
-  if (cat) {
-    const page = Math.max(1, Number((await searchParams).page) || 1);
-    const [{ rows, pages, total }, topics] = await Promise.all([
-      listPostsForIndex({ categoryId: cat.id, page }),
-      topicsWithCounts(),
-    ]);
-    return <BlogIndex rows={rows} page={page} pages={pages} total={total} topics={topics} topic={cat} />;
-  }
+  if (cat) return <TopicPage cat={cat} page={1} />;
 
   const row = await getPublishedBySlug(slug);
   if (!row) {
