@@ -245,7 +245,7 @@ export function analyzeSeo(input: SeoInput): SeoResult {
   const seoTitle = (input.seoTitle?.trim() || input.title || "").trim();
   const description = (input.seoDescription?.trim() || input.excerpt?.trim() || "").trim();
   const slug = input.slug ?? "";
-  const siteHost = hostOf(input.siteUrl ?? "https://indoorgardeningpro.com");
+  const siteHost = hostOf(input.siteUrl ?? "https://www.indoorgardeningpro.com");
 
   const c = parseContent(input.body ?? "");
   const words = countWords(c.text);
